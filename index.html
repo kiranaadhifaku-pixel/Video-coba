@@ -3,65 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KIKI GERAK - Lorong Sebelas Style</title>
+<title>KIKI GERAK - Lorong Sebelas</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#222;display:flex;justify-content:center;align-items:center;min-height:100vh}
-#stage{width:390px;height:844px;max-height:100vh;position:relative;overflow:hidden;background:#8ed3f7;border-radius:16px}
-.sky{position:absolute;inset:0;background:linear-gradient(#8ed3f7,#c9ecff 60%,#ffe9a8)}
-.cloud{position:absolute;background:#fff;border-radius:999px;padding:8px 22px;font-size:28px;animation:drift 12s linear infinite;opacity:.95}
-@keyframes drift{from{left:-120px}to{left:420px}}
-/* KIKI */
-.kiki-wrap{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);width:300px;text-align:center;z-index:10;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
-.kiki-img{width:300px;border-radius:18px;border:4px solid #222;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:blinkFilter 4s infinite}
-@keyframes blinkFilter{0%,92%,100%{filter:brightness(1)}94%,96%{filter:brightness(.75)}}
-.head-shake{animation:shake 3s infinite}
-@keyframes shake{0%,85%,100%{transform:rotate(0)}87%{transform:rotate(-2deg)}89%{transform:rotate(2deg)}91%{transform:rotate(0)}}
-/* MULUT NGOMONG - nempel di bawah gambar */
-.mouth{position:absolute;bottom:135px;left:50%;transform:translateX(-50%);width:38px;height:18px;background:#5a1a1a;border:3px solid #222;border-radius:0 0 20px 20px;z-index:20;animation:talk .45s infinite;display:none}
+body{background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#stage{width:390px;height:844px;max-height:100vh;position:relative;overflow:hidden;background:#000}
+/* GAMBAR KIKI FULL LAYAR - TANPA BINGKAI */
+.kiki-wrap{position:absolute;inset:0;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.01)}}
+.kiki-img{width:100%;height:100%;object-fit:cover;display:block;animation:blinkFilter 4s infinite}
+@keyframes blinkFilter{0%,92%,100%{filter:brightness(1)}94%,96%{filter:brightness(.85)}}
+/* BUBBLE DI ATAS - GA NUMPUK */
+.bubble{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:340px;background:#fff;border:3px solid #222;border-radius:18px;padding:14px 14px;font-size:18px;font-weight:800;line-height:1.35;text-align:center;z-index:30;box-shadow:0 6px 0 #222}
+.bubble small{display:block;margin-top:6px;font-size:11px;color:#ff5a8a}
+.bubble:after{content:'';position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:#222}
+/* MULUT */
+.mouth{position:absolute;bottom:225px;left:50%;transform:translateX(-50%);width:34px;height:14px;background:#5a1a1a;border:3px solid #222;border-radius:0 0 18px 18px;z-index:20;animation:talk .45s infinite;display:none}
 .mouth.on{display:block}
-@keyframes talk{0%,100%{height:8px}50%{height:20px}}
-/* BUBBLE */
-.bubble{position:absolute;top:75px;left:50%;transform:translateX(-50%);width:330px;background:#fff;border:4px solid #222;border-radius:20px;padding:16px 16px 18px;font-size:19px;font-weight:800;line-height:1.35;text-align:center;z-index:30;box-shadow:0 8px 0 #222}
-.bubble:after{content:'';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);border:10px solid transparent;border-top-color:#222}
-.bubble small{display:block;margin-top:6px;font-size:12px;color:#ff5a8a}
-.controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:40}
-.btn{background:#fff;border:3px solid #222;padding:10px 16px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #222}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #222}
+@keyframes talk{0%,100%{height:7px}50%{height:17px}}
+/* LABEL ATAS KECIL */
+.top-label{position:absolute;top:96px;left:50%;transform:translateX(-50%);background:#ff5a8a;color:#fff;padding:6px 12px;border-radius:999px;font-weight:900;font-size:11px;border:2px solid #222;z-index:25;white-space:nowrap}
+.controls{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:40}
+.btn{background:#fff;border:3px solid #222;padding:10px 14px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #222;font-size:13px}
 .btn.primary{background:#ffd76a}
-.warung-label{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#ff5a8a;color:#fff;padding:8px 16px;border-radius:999px;font-weight:900;font-size:13px;border:3px solid #222;z-index:30}
-#playBtn{position:absolute;inset:0;background:rgba(0,0,0,.75);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;color:#fff;z-index:50;text-align:center;padding:20px}
-#playBtn span{background:#ffd76a;color:#222;padding:14px 28px;border-radius:999px;font-weight:900;font-size:20px;border:3px solid #222}
-.timer{position:absolute;top:12px;left:12px;background:#000a;color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;z-index:40}
+#playBtn{position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:#fff;z-index:50;text-align:center;padding:20px}
+#playBtn span{background:#ffd76a;color:#222;padding:14px 28px;border-radius:999px;font-weight:900;font-size:19px;border:3px solid #222}
 </style>
 </head>
 <body>
 <div id="stage">
-<div class="sky"></div>
-<div class="cloud" style="top:60px">☁️</div>
-<div class="cloud" style="top:120px;animation-delay:-6s;font-size:20px">☁️</div>
-<div class="warung-label">🏪 WARUNG TEH • LORONG SEBELAS STYLE</div>
-<div class="timer" id="timer">KIKI GERAK • 60 DETIK</div>
-
+<div class="kiki-wrap"><img src="kiki.png" class="kiki-img" alt="Kiki"></div>
 <div class="bubble" id="bubble">Halo! Aku Kiki! 👋<br><small>Klik MULAI biar aku gerak & ngomong</small></div>
-
-<div class="kiki-wrap" id="kikiWrap">
-<div class="head-shake">
-<img src="kiki.png" class="kiki-img" alt="Kiki">
-</div>
-</div>
+<div class="top-label">🏪 WARUNG TEH • LORONG SEBELAS STYLE</div>
 <div class="mouth" id="mouth"></div>
-
 <div class="controls">
 <button class="btn primary" onclick="startKiki()">▶️ MULAI</button>
 <button class="btn" onclick="kikiJump()">🦘 LOMPAT</button>
 <button class="btn" onclick="kikiWave()">👋 DADAH</button>
 </div>
-
-<div id="playBtn" onclick="startKiki()"><div style="font-size:70px">👧🏻</div><b style="font-size:26px">KIKI BISA GERAK!</b><div style="font-size:15px;opacity:.9">Gaya Lorong Sebelas<br>Kedip • Ngomong • Goyang • Lompat</div><span>▶️ MULAI GERAK</span></div>
+<div id="playBtn" onclick="startKiki()"><div style="font-size:70px">👧🏻</div><b style="font-size:26px">KIKI BISA GERAK!</b><div style="font-size:15px;opacity:.9">Gaya Lorong Sebelas • 60 Detik</div><span>▶️ MULAI GERAK</span></div>
 </div>
-
 <script>
 let lines=[
 "Halo! Aku Kiki! Aku anak SD umur sembilan tahun!",
@@ -71,39 +52,3 @@ let lines=[
 "Yey! Akhirnya seratus bintang! Aku bisa lihat bintang beneran!"
 ];
 let idx=0;
-function speak(text){
-  if(!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(text);
-  u.lang='id-ID'; u.rate=0.95; u.pitch=1.4;
-  window.speechSynthesis.speak(u);
-  // Mulut gerak selama ngomong
-  document.getElementById('mouth').classList.add('on');
-  u.onend=()=>document.getElementById('mouth').classList.remove('on');
-}
-function showLine(i){
-  document.getElementById('bubble').innerHTML=lines[i]+'<br><small>KIKI NGOMONG • '+(i+1)+'/5</small>';
-  speak(lines[i]);
-}
-function startKiki(){
-  document.getElementById('playBtn').style.display='none';
-  idx=0; showLine(0);
-  // Ganti kalimat tiap 9 detik biar total 45-60 detik
-  setInterval(()=>{
-    idx=(idx+1)%lines.length;
-    showLine(idx);
-  },9000);
-}
-function kikiJump(){
-  let w=document.getElementById('kikiWrap');
-  w.style.transition='transform .4s'; w.style.transform='translateX(-50%) translateY(-40px) scale(1.05)';
-  setTimeout(()=>{w.style.transform='translateX(-50%) translateY(0)';},400);
-  speak('Yeay! Lompat!');
-}
-function kikiWave(){
-  speak('Dadah! Sampai ketemu lagi ya!');
-  document.getElementById('bubble').innerHTML='Dadah! 👋 Sampai ketemu lagi ya!<br><small>KIKI DADAH</small>';
-}
-</script>
-</body>
-</html>
