@@ -2,89 +2,108 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kiki - Scene 1 FIX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KIKI GERAK - Lorong Sebelas Style</title>
 <style>
-  body { margin:0; background:#111; display:flex; justify-content:center; align-items:center; height:100vh; font-family: sans-serif; }
-  #stage { width: 360px; height: 640px; background: #FFF8E7; position: relative; overflow:hidden; border: 4px solid #000; }
-  #timer { position:absolute; top:10px; right:10px; background:#000; color:#fff; padding:4px 8px; border-radius:10px; font-size:12px; z-index:10; }
-  #text { position:absolute; bottom: 90px; left:0; width:100%; text-align:center; font-weight:900; font-size:22px; line-height:1.2; z-index:10; }
-  #sub { position:absolute; bottom: 55px; left:0; width:100%; text-align:center; font-size:14px; color:#555; }
-  canvas { position:absolute; top:0; left:0; z-index:5; }
-  .boom { position:absolute; top:38%; left:50%; transform:translate(-50%,-50%); font-size:70px; display:none; z-index:20; }
-  .label { position:absolute; top: 120px; font-weight:900; font-size:14px; background:#fff; border:2px solid #000; padding:3px 8px; border-radius:20px; display:none; z-index:20; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#222;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#stage{width:390px;height:844px;max-height:100vh;position:relative;overflow:hidden;background:#8ed3f7;border-radius:16px}
+.sky{position:absolute;inset:0;background:linear-gradient(#8ed3f7,#c9ecff 60%,#ffe9a8)}
+.cloud{position:absolute;background:#fff;border-radius:999px;padding:8px 22px;font-size:28px;animation:drift 12s linear infinite;opacity:.95}
+@keyframes drift{from{left:-120px}to{left:420px}}
+/* KIKI */
+.kiki-wrap{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);width:300px;text-align:center;z-index:10;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+.kiki-img{width:300px;border-radius:18px;border:4px solid #222;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:blinkFilter 4s infinite}
+@keyframes blinkFilter{0%,92%,100%{filter:brightness(1)}94%,96%{filter:brightness(.75)}}
+.head-shake{animation:shake 3s infinite}
+@keyframes shake{0%,85%,100%{transform:rotate(0)}87%{transform:rotate(-2deg)}89%{transform:rotate(2deg)}91%{transform:rotate(0)}}
+/* MULUT NGOMONG - nempel di bawah gambar */
+.mouth{position:absolute;bottom:135px;left:50%;transform:translateX(-50%);width:38px;height:18px;background:#5a1a1a;border:3px solid #222;border-radius:0 0 20px 20px;z-index:20;animation:talk .45s infinite;display:none}
+.mouth.on{display:block}
+@keyframes talk{0%,100%{height:8px}50%{height:20px}}
+/* BUBBLE */
+.bubble{position:absolute;top:75px;left:50%;transform:translateX(-50%);width:330px;background:#fff;border:4px solid #222;border-radius:20px;padding:16px 16px 18px;font-size:19px;font-weight:800;line-height:1.35;text-align:center;z-index:30;box-shadow:0 8px 0 #222}
+.bubble:after{content:'';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);border:10px solid transparent;border-top-color:#222}
+.bubble small{display:block;margin-top:6px;font-size:12px;color:#ff5a8a}
+.controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:40}
+.btn{background:#fff;border:3px solid #222;padding:10px 16px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #222}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #222}
+.btn.primary{background:#ffd76a}
+.warung-label{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#ff5a8a;color:#fff;padding:8px 16px;border-radius:999px;font-weight:900;font-size:13px;border:3px solid #222;z-index:30}
+#playBtn{position:absolute;inset:0;background:rgba(0,0,0,.75);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;color:#fff;z-index:50;text-align:center;padding:20px}
+#playBtn span{background:#ffd76a;color:#222;padding:14px 28px;border-radius:999px;font-weight:900;font-size:20px;border:3px solid #222}
+.timer{position:absolute;top:12px;left:12px;background:#000a;color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;z-index:40}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div id="timer">0.0s / 7s - SCENE 1</div>
-  <canvas id="c" width="360" height="640"></canvas>
-  <div id="boom" class="boom">💥</div>
-  <div id="labelL" class="label" style="left:15px;">KIKI RAJIN</div>
-  <div id="labelR" class="label" style="right:15px;">KIKI NANTI</div>
-  <div id="text">LIMA RIBU...<br>BUAT APA YA?</div>
-  <div id="sub">Setahun, Dua Versi Kiki - Scene 1 Hook</div>
+<div class="sky"></div>
+<div class="cloud" style="top:60px">☁️</div>
+<div class="cloud" style="top:120px;animation-delay:-6s;font-size:20px">☁️</div>
+<div class="warung-label">🏪 WARUNG TEH • LORONG SEBELAS STYLE</div>
+<div class="timer" id="timer">KIKI GERAK • 60 DETIK</div>
+
+<div class="bubble" id="bubble">Halo! Aku Kiki! 👋<br><small>Klik MULAI biar aku gerak & ngomong</small></div>
+
+<div class="kiki-wrap" id="kikiWrap">
+<div class="head-shake">
+<img src="kiki.png" class="kiki-img" alt="Kiki">
 </div>
+</div>
+<div class="mouth" id="mouth"></div>
+
+<div class="controls">
+<button class="btn primary" onclick="startKiki()">▶️ MULAI</button>
+<button class="btn" onclick="kikiJump()">🦘 LOMPAT</button>
+<button class="btn" onclick="kikiWave()">👋 DADAH</button>
+</div>
+
+<div id="playBtn" onclick="startKiki()"><div style="font-size:70px">👧🏻</div><b style="font-size:26px">KIKI BISA GERAK!</b><div style="font-size:15px;opacity:.9">Gaya Lorong Sebelas<br>Kedip • Ngomong • Goyang • Lompat</div><span>▶️ MULAI GERAK</span></div>
+</div>
+
 <script>
-const canvas = document.getElementById('c');
-const ctx = canvas.getContext('2d');
-let start = Date.now();
-function stickman(x, y, color){
-  ctx.lineCap='round'; ctx.lineJoin='round';
-  ctx.strokeStyle=color; ctx.lineWidth=5;
-  // kepala - y adalah tengah kepala
-  ctx.beginPath(); ctx.arc(x, y, 32, 0, Math.PI*2); ctx.stroke();
-  // mata
-  ctx.fillStyle=color;
-  ctx.beginPath(); ctx.arc(x-10, y-5, 4, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+10, y-5, 4, 0, Math.PI*2); ctx.fill();
-  // senyum
-  ctx.beginPath(); ctx.arc(x, y+8, 12, 0, Math.PI); ctx.stroke();
-  // kuncir
-  ctx.beginPath(); ctx.moveTo(x-24,y-22); ctx.lineTo(x-42,y-42); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x+24,y-22); ctx.lineTo(x+42,y-42); ctx.stroke();
-  ctx.beginPath(); ctx.arc(x-42,y-45,6,0,Math.PI*2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(x+42,y-45,6,0,Math.PI*2); ctx.stroke();
-  // badan
-  ctx.beginPath(); ctx.moveTo(x,y+32); ctx.lineTo(x,y+120); ctx.stroke();
-  // tangan pegang duit
-  ctx.beginPath(); ctx.moveTo(x,y+55); ctx.lineTo(x-38,y+85); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x,y+55); ctx.lineTo(x+38,y+85); ctx.stroke();
-  // kaki
-  ctx.beginPath(); ctx.moveTo(x,y+120); ctx.lineTo(x-25,y+175); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x,y+120); ctx.lineTo(x+25,y+175); ctx.stroke();
-  // uang 5000 di tangan kanan
-  ctx.fillStyle='#00C853'; ctx.fillRect(x+22,y+72,50,30);
-  ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.strokeRect(x+22,y+72,50,30);
-  ctx.fillStyle='#fff'; ctx.font='bold 13px sans-serif'; ctx.fillText('5000', x+28, y+92);
+let lines=[
+"Halo! Aku Kiki! Aku anak SD umur sembilan tahun!",
+"Hari ini aku pegang uang dua ribu. Hmm... jajan apa nabung ya?",
+"Kalo aku nabung, nanti aku bisa beli teleskop! Terus lihat bintang!",
+"Teman-teman jajan terus. Tapi aku mau nabung aja. Aku punya mimpi!",
+"Yey! Akhirnya seratus bintang! Aku bisa lihat bintang beneran!"
+];
+let idx=0;
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  let u=new SpeechSynthesisUtterance(text);
+  u.lang='id-ID'; u.rate=0.95; u.pitch=1.4;
+  window.speechSynthesis.speak(u);
+  // Mulut gerak selama ngomong
+  document.getElementById('mouth').classList.add('on');
+  u.onend=()=>document.getElementById('mouth').classList.remove('on');
 }
-function draw(){
-  let t = (Date.now()-start)/1000;
-  if(t>7){ start=Date.now(); t=0; }
-  document.getElementById('timer').innerText = t.toFixed(1)+'s / 7s - SCENE 1';
-  ctx.clearRect(0,0,360,640);
-  ctx.fillStyle='#FFE0B2'; ctx.fillRect(0,430,360,210);
-  if(t < 3){
-    stickman(180, 180, '#000');
-    document.getElementById('text').innerHTML = 'LIMA RIBU...<br>BUAT APA YA?';
-    document.getElementById('boom').style.display='none';
-    document.getElementById('labelL').style.display='none';
-    document.getElementById('labelR').style.display='none';
-  } else if(t < 3.6){
-    stickman(180, 180, '#000');
-    document.getElementById('boom').style.display='block';
-    document.getElementById('text').innerHTML = 'BOOM! TERBELAH!';
-  } else {
-    document.getElementById('boom').style.display='none';
-    document.getElementById('labelL').style.display='block';
-    document.getElementById('labelR').style.display='block';
-    stickman(90, 180, '#2E7D32');
-    stickman(270, 180, '#C62828');
-    document.getElementById('text').innerHTML = 'ADA DUA KIKI!';
-  }
-  requestAnimationFrame(draw);
+function showLine(i){
+  document.getElementById('bubble').innerHTML=lines[i]+'<br><small>KIKI NGOMONG • '+(i+1)+'/5</small>';
+  speak(lines[i]);
 }
-draw();
+function startKiki(){
+  document.getElementById('playBtn').style.display='none';
+  idx=0; showLine(0);
+  // Ganti kalimat tiap 9 detik biar total 45-60 detik
+  setInterval(()=>{
+    idx=(idx+1)%lines.length;
+    showLine(idx);
+  },9000);
+}
+function kikiJump(){
+  let w=document.getElementById('kikiWrap');
+  w.style.transition='transform .4s'; w.style.transform='translateX(-50%) translateY(-40px) scale(1.05)';
+  setTimeout(()=>{w.style.transform='translateX(-50%) translateY(0)';},400);
+  speak('Yeay! Lompat!');
+}
+function kikiWave(){
+  speak('Dadah! Sampai ketemu lagi ya!');
+  document.getElementById('bubble').innerHTML='Dadah! 👋 Sampai ketemu lagi ya!<br><small>KIKI DADAH</small>';
+}
 </script>
 </body>
 </html>
